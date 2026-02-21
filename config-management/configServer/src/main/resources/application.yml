@@ -1,0 +1,23 @@
+spring:
+  application:
+  name: configServer
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/Harijogi333/app-configuration.git
+          username: ${GIT_USER}
+          password: ${GIT_PASSWORD}
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+server:
+  port: 8081
